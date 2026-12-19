@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-28",
+  "updated": "2026-12-19",
   "findings": [
     {
       "id": "RAINUSDR-1746",
@@ -60,16 +60,20 @@
   "confirmedUndisclosed": {
     "severityKnown": [
       {
+        "severity": "Critical",
+        "count": 2
+      },
+      {
         "severity": "High",
-        "count": 1
+        "count": 2
       },
       {
         "severity": "Medium",
-        "count": 3
+        "count": 5
       },
       {
         "severity": "Informative",
-        "count": 13
+        "count": 14
       }
     ]
   },

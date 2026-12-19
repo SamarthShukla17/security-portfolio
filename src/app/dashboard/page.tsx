@@ -61,7 +61,7 @@ export default function DashboardPage() {
         style={{ gridTemplateColumns: `repeat(${cu.severityKnown.length}, minmax(0, 1fr))` }}
       >
         {cu.severityKnown.map((r) => (
-          <div key={r.severity} className="px-5 py-5 border-r border-muted/15 last:border-r-0">
+          <div key={r.severity} className="px-3 sm:px-5 py-5 border-r border-muted/15 last:border-r-0 min-w-0">
             <p className="text-3xl font-semibold tracking-tight">{r.count}</p>
             <p className="text-xs text-muted mt-1">{r.severity.toLowerCase()}</p>
           </div>
