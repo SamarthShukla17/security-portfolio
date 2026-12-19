@@ -17,7 +17,9 @@ export default function FeaturedReport() {
   } catch {
     // size is cosmetic; skip it if the file is missing
   }
-  const t = dashboard.totals;
+  const mine = dashboard.findings.filter((f) => f.slug === report.slug);
+  const high = mine.filter((f) => f.severity === "High").length;
+  const medium = mine.filter((f) => f.severity === "Medium").length;
 
   return (
     <section className="max-w-3xl mx-auto px-4 py-14">
@@ -26,7 +28,7 @@ export default function FeaturedReport() {
         <p className="text-xs text-muted">Audit report · PDF{size && ` · ${size}`}</p>
         <h3 className="text-lg sm:text-xl font-semibold tracking-tight mt-2">{report.title}</h3>
         <p className="text-muted mt-1.5">
-          {report.protocol} · {t.high} high · {t.medium} medium
+          {report.protocol} · {high} high · {medium} medium
         </p>
         <p className="mt-4 text-muted leading-relaxed">
           Full public disclosure with root causes, executed proof-of-concept evidence, and recommended fixes.

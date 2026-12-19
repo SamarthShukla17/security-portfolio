@@ -2,37 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { dashboard } from "@/lib/dashboard";
 import { severityClassName } from "@/lib/severity";
+import Scoreboard from "@/components/Scoreboard";
 
 export const metadata: Metadata = {
   title: "Dashboard | Security Portfolio",
-  description: "Findings published with the program's permission.",
+  description: "Confirmed findings and track record across bounty platforms.",
 };
 
 export default function DashboardPage() {
-  const { totals, findings, platforms, practice, updated, confirmedUndisclosed: cu } = dashboard;
+  const { findings, platforms, practice, updated, confirmedUndisclosed: cu } = dashboard;
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  const stats: [number, string][] = [
-    [totals.findings, "disclosed findings"],
-    [totals.high, "high"],
-    [totals.medium, "medium"],
-    [totals.platforms, totals.platforms === 1 ? "platform" : "platforms"],
-  ];
-
   return (
     <main className="max-w-3xl mx-auto px-4 pt-14 pb-12">
       <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">Dashboard</h1>
       <p className="text-muted mt-2 mb-8">Updated {updated}</p>
 
-      <div className="card grid grid-cols-2 sm:grid-cols-4 overflow-hidden">
-        {stats.map(([n, label]) => (
-          <div key={label} className="px-5 py-5 border-b sm:border-b-0 border-r border-muted/15 last:border-r-0">
-            <p className="text-3xl font-semibold tracking-tight">{n}</p>
-            <p className="text-xs text-muted mt-1">{label}</p>
-          </div>
-        ))}
-      </div>
+      <Scoreboard />
 
-      <h2 className="eyebrow mt-12 mb-4">Findings</h2>
+      <h2 className="eyebrow mt-12 mb-4">Disclosed findings</h2>
       <div className="card overflow-hidden">
         <div className="hidden sm:grid grid-cols-[8.5rem_minmax(0,1fr)_4.5rem] gap-4 px-4 py-2.5 eyebrow border-b border-muted/15">
           <span>ID</span>

@@ -46,6 +46,22 @@ const platforms = data.platforms as DashboardPlatform[];
 const count = (s: DashboardSeverity) =>
   findings.filter((f) => f.severity === s).length;
 
+// Confirmed-but-undisclosed counts are stored by severity name (counts only).
+const held = (severity: string) =>
+  undisclosed.severityKnown.find((r) => r.severity === severity)?.count ?? 0;
+
+const overallBySeverity = {
+  critical: count("Critical") + held("Critical"),
+  high: count("High") + held("High"),
+  medium: count("Medium") + held("Medium"),
+  low: count("Low") + held("Low"),
+};
+const confirmedTotal =
+  overallBySeverity.critical +
+  overallBySeverity.high +
+  overallBySeverity.medium +
+  overallBySeverity.low;
+
 // Everything is derived from the findings list, so the totals can never
 // drift from the rows shown under them.
 export const dashboard = {
@@ -57,6 +73,16 @@ export const dashboard = {
   confirmedUndisclosed: {
     severityKnown: undisclosed.severityKnown,
     total: undisclosed.severityKnown.reduce((n, r) => n + r.count, 0),
+  },
+  // The scoreboard: disclosed findings plus confirmed-but-held ones, by severity.
+  overall: {
+    ...overallBySeverity,
+    informative: held("Informative"),
+    confirmed: confirmedTotal,
+    disclosed: findings.length,
+    held: confirmedTotal - findings.length,
+    platforms: platforms.length,
+    platformNames: platforms.map((p) => p.name),
   },
   totals: {
     findings: findings.length,

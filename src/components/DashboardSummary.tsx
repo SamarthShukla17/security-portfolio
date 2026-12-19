@@ -1,32 +1,16 @@
 import Link from "next/link";
-import { dashboard } from "@/lib/dashboard";
+import Scoreboard from "./Scoreboard";
 
 export default function DashboardSummary() {
-  const t = dashboard.totals;
-  const stats: [number, string][] = [
-    [t.findings, "findings"],
-    [t.high, "high"],
-    [t.medium, "medium"],
-  ];
   return (
     <section className="max-w-3xl mx-auto px-4 py-14">
       <div className="flex items-baseline justify-between mb-5">
-        <h2 className="eyebrow">Dashboard</h2>
+        <h2 className="eyebrow">Track record</h2>
         <Link href="/dashboard" className="text-sm">
           Full dashboard →
         </Link>
       </div>
-      <div className="card grid grid-cols-3 divide-x divide-muted/15">
-        {stats.map(([n, label]) => (
-          <div key={label} className="px-5 py-5">
-            <p className="text-3xl font-semibold tracking-tight">{n}</p>
-            <p className="text-xs text-muted mt-1">{label}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-3 text-xs text-muted">
-        Published with the program&apos;s permission. Source: HackenProof.
-      </p>
+      <Scoreboard />
     </section>
   );
 }
