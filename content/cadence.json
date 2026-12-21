@@ -1,23 +1,115 @@
 {
   "note": "One row per find, by the date it was submitted. kind is confirmed (critical, high, medium), informative, or duplicate. Add rows as dates are confirmed; anything counted on the dashboard but missing here shows as 'not yet dated'. No program names belong in this file.",
   "events": [
-    { "date": "2026-09-01", "kind": "duplicate" },
-    { "date": "2026-10-01", "kind": "duplicate" },
-    { "date": "2026-10-03", "kind": "informative" },
-    { "date": "2026-10-04", "kind": "informative" },
-    { "date": "2026-10-08", "kind": "confirmed" },
-    { "date": "2026-10-11", "kind": "confirmed" },
-    { "date": "2026-10-20", "kind": "informative" },
-    { "date": "2026-10-22", "kind": "informative" },
-    { "date": "2026-10-23", "kind": "informative" },
-    { "date": "2026-10-24", "kind": "informative", "count": 2 },
-    { "date": "2026-10-25", "kind": "informative", "count": 2 },
-    { "date": "2026-10-27", "kind": "duplicate" },
-    { "date": "2026-10-28", "kind": "confirmed" },
-    { "date": "2026-10-30", "kind": "informative" },
-    { "date": "2026-11-02", "kind": "confirmed" },
-    { "date": "2026-11-21", "kind": "informative" },
-    { "date": "2026-11-28", "kind": "informative", "count": 2 },
-    { "date": "2026-11-29", "kind": "informative", "count": 3 }
+    {
+      "date": "2026-09-01",
+      "kind": "duplicate"
+    },
+    {
+      "date": "2026-09-10",
+      "kind": "informative"
+    },
+    {
+      "date": "2026-09-15",
+      "kind": "informative"
+    },
+    {
+      "date": "2026-09-15",
+      "kind": "confirmed"
+    },
+    {
+      "date": "2026-09-25",
+      "kind": "confirmed",
+      "count": 2
+    },
+    {
+      "date": "2026-09-26",
+      "kind": "confirmed",
+      "count": 2
+    },
+    {
+      "date": "2026-10-01",
+      "kind": "duplicate"
+    },
+    {
+      "date": "2026-10-01",
+      "kind": "informative"
+    },
+    {
+      "date": "2026-10-03",
+      "kind": "informative"
+    },
+    {
+      "date": "2026-10-04",
+      "kind": "informative"
+    },
+    {
+      "date": "2026-10-08",
+      "kind": "confirmed"
+    },
+    {
+      "date": "2026-10-11",
+      "kind": "confirmed"
+    },
+    {
+      "date": "2026-10-20",
+      "kind": "informative"
+    },
+    {
+      "date": "2026-10-22",
+      "kind": "informative"
+    },
+    {
+      "date": "2026-10-23",
+      "kind": "informative"
+    },
+    {
+      "date": "2026-10-24",
+      "kind": "informative",
+      "count": 2
+    },
+    {
+      "date": "2026-10-25",
+      "kind": "informative",
+      "count": 2
+    },
+    {
+      "date": "2026-10-27",
+      "kind": "duplicate"
+    },
+    {
+      "date": "2026-10-28",
+      "kind": "confirmed"
+    },
+    {
+      "date": "2026-10-30",
+      "kind": "informative"
+    },
+    {
+      "date": "2026-11-02",
+      "kind": "confirmed"
+    },
+    {
+      "date": "2026-11-21",
+      "kind": "informative"
+    },
+    {
+      "date": "2026-11-28",
+      "kind": "informative",
+      "count": 2
+    },
+    {
+      "date": "2026-11-29",
+      "kind": "informative",
+      "count": 3
+    },
+    {
+      "date": "2026-12-09",
+      "kind": "confirmed"
+    },
+    {
+      "date": "2026-12-13",
+      "kind": "confirmed"
+    }
   ]
 }

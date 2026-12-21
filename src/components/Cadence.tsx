@@ -75,10 +75,11 @@ export default function Cadence({ compact = false }: { compact?: boolean }) {
       )}
 
       <p className="mt-3 text-xs text-muted leading-relaxed">
-        Counted by the day each find was submitted. {c.dated.total} of the {c.dated.total + c.undatedTotal} finds
-        are dated
-        {c.undatedTotal > 0 ? `; the other ${c.undatedTotal} are added as their dates are confirmed` : ""}. Last find{" "}
-        {s.lastFind ? fmtDay(s.lastFind) : "n/a"}; data as of {fmtDay(c.asOf)}.
+        Counted by the day each find was submitted.{" "}
+        {c.undatedTotal > 0
+          ? `${c.dated.total} of the ${c.dated.total + c.undatedTotal} finds are dated; the other ${c.undatedTotal} are added as their dates are confirmed.`
+          : `All ${c.dated.total} finds are dated.`}{" "}
+        Last find {s.lastFind ? fmtDay(s.lastFind) : "n/a"}; data as of {fmtDay(c.asOf)}.
       </p>
     </div>
   );
