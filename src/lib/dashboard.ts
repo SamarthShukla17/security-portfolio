@@ -78,6 +78,8 @@ export const dashboard = {
   overall: {
     ...overallBySeverity,
     informative: held("Informative"),
+    // Every find counted the way you count them: confirmed findings plus informative reports.
+    totalFinds: confirmedTotal + held("Informative"),
     confirmed: confirmedTotal,
     disclosed: findings.length,
     held: confirmedTotal - findings.length,

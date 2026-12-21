@@ -1,5 +1,6 @@
 import TechCard from "./TechCard";
 import HeroCtf from "./HeroCtf";
+import FindsCounter from "./FindsCounter";
 import { dashboard } from "@/lib/dashboard";
 
 export default function Bio() {
@@ -14,6 +15,8 @@ export default function Bio() {
             I model where the money moves, break the invariants that protect it,
             and prove every finding with a working PoC.
           </p>
+
+          <FindsCounter />
 
           <HeroCtf />
 

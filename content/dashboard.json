@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-21",
   "findings": [
     {
       "id": "RAINUSDR-1746",
@@ -73,7 +73,7 @@
       },
       {
         "severity": "Informative",
-        "count": 14
+        "count": 18
       }
     ]
   },

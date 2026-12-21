@@ -500,3 +500,40 @@ footer p::before {
 body { overflow-x: clip; }
 
 /* cards with their own opaque background don't need it */
+
+/* Hero "total finds" badge: inverted (ink on paper becomes paper on ink) so it stands apart from the cards */
+.finds-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+  padding: 0.9rem 1.35rem 0.9rem 1.15rem;
+  border-radius: 18px;
+  background: var(--cta-bg);
+  color: var(--cta-fg);
+  box-shadow: 0 10px 30px -14px rgb(var(--foreground-rgb) / 0.55);
+}
+.finds-number {
+  font-size: 2.75rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+.finds-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+.finds-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.finds-sub {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  opacity: 0.78;
+}
