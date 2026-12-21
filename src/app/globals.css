@@ -537,3 +537,128 @@ body { overflow-x: clip; }
   line-height: 1.35;
   opacity: 0.78;
 }
+
+/* ---------- finds cadence ---------- */
+.cadence-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+  overflow: hidden;
+}
+.cadence-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 1rem 1.1rem;
+  border-right: 1px solid rgb(var(--muted-rgb) / 0.15);
+  border-bottom: 1px solid rgb(var(--muted-rgb) / 0.15);
+  min-width: 0;
+}
+.cadence-n {
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.cadence-l {
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.cadence-weeks {
+  display: flex;
+  align-items: stretch;
+  gap: 0.3rem;
+  padding: 1.1rem 1rem 0.7rem;
+  height: 11rem;
+}
+.cadence-col {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.cadence-bar {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: flex-end;
+  min-height: 0;
+}
+.cadence-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px;
+  overflow: hidden;
+  min-height: 4px;
+}
+.cadence-tick {
+  height: 1.1rem;
+  margin-top: 0.35rem;
+  font-size: 0.62rem;
+  line-height: 1.1rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: visible;
+}
+.seg {
+  display: block;
+  min-height: 3px;
+}
+.seg-conf { background: var(--foreground); }
+.seg-info { background: rgb(var(--muted-rgb) / 0.55); }
+.seg-dup  { background: rgb(var(--muted-rgb) / 0.22); }
+.cadence-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  margin-top: 0.6rem;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.cadence-legend i {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 3px;
+  margin-right: 0.35rem;
+  vertical-align: -0.05rem;
+}
+.cadence-days {
+  padding: 1rem;
+}
+.cadence-grid {
+  display: flex;
+  gap: 0.25rem;
+}
+.cadence-daycol {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.cell {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 1.5rem;
+  margin: 0 auto;
+  border-radius: 4px;
+  background: rgb(var(--muted-rgb) / 0.1);
+}
+.cell.lv1 { background: rgb(var(--foreground-rgb) / 0.28); }
+.cell.lv2 { background: rgb(var(--foreground-rgb) / 0.5); }
+.cell.lv3 { background: rgb(var(--foreground-rgb) / 0.75); }
+.cell.lv4 { background: var(--foreground); }
+.cell-future { opacity: 0.35; }
+.cadence-note {
+  margin: 0.75rem 0 0;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+@media (max-width: 560px) {
+  /* five stats in two columns: let the last one fill the row instead of leaving a hole */
+  .cadence-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

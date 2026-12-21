@@ -3,6 +3,7 @@ import Link from "next/link";
 import { dashboard } from "@/lib/dashboard";
 import { severityClassName } from "@/lib/severity";
 import Scoreboard from "@/components/Scoreboard";
+import Cadence from "@/components/Cadence";
 
 export const metadata: Metadata = {
   title: "Dashboard | Security Portfolio",
@@ -18,6 +19,9 @@ export default function DashboardPage() {
       <p className="text-muted mt-2 mb-8">Updated {updated}</p>
 
       <Scoreboard />
+
+      <h2 id="cadence" className="eyebrow mt-12 mb-4 scroll-mt-20">Cadence</h2>
+      <Cadence />
 
       <h2 className="eyebrow mt-12 mb-4">Disclosed findings</h2>
       <div className="card overflow-hidden">
