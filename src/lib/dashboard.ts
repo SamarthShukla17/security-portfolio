@@ -40,6 +40,7 @@ const findings = data.findings as DashboardFinding[];
 const practice = data.practice as PracticeEntry[];
 const undisclosed = data.confirmedUndisclosed as {
   severityKnown: UndisclosedSeverityCount[];
+  duplicates?: number;
 };
 const platforms = data.platforms as DashboardPlatform[];
 
@@ -78,8 +79,10 @@ export const dashboard = {
   overall: {
     ...overallBySeverity,
     informative: held("Informative"),
-    // Every find counted the way you count them: confirmed findings plus informative reports.
-    totalFinds: confirmedTotal + held("Informative"),
+    duplicates: undisclosed.duplicates ?? 0,
+    // Every find, counted the way the owner counts them: confirmed findings, informative
+    // reports and duplicates.
+    totalFinds: confirmedTotal + held("Informative") + (undisclosed.duplicates ?? 0),
     confirmed: confirmedTotal,
     disclosed: findings.length,
     held: confirmedTotal - findings.length,

@@ -40,6 +40,14 @@
       "platform": "HackenProof",
       "program": "RAIN-USDR audit contest",
       "slug": "rain-usdr-audit-report"
+    },
+    {
+      "id": "IMMUNEFI-97655",
+      "title": "Missing keeper-identity check lets a trader liquidate themselves and keep the keeper's share of their own liquidation penalty",
+      "severity": "Medium",
+      "platform": "Immunefi",
+      "program": "Plether audit competition",
+      "slug": "plether-self-liquidation-keeper-share"
     }
   ],
   "platforms": [
@@ -65,17 +73,18 @@
       },
       {
         "severity": "High",
-        "count": 2
+        "count": 1
       },
       {
         "severity": "Medium",
-        "count": 5
+        "count": 2
       },
       {
         "severity": "Informative",
-        "count": 18
+        "count": 17
       }
-    ]
+    ],
+    "duplicates": 3
   },
   "practice": [
     {

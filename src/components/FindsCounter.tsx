@@ -20,9 +20,12 @@ export default function FindsCounter() {
       <span className="finds-text">
         <span className="finds-title">total finds</span>
         <span className="finds-sub">
-          {o.confirmed} confirmed · {o.informative} informative · {o.platforms} platforms
+          {o.confirmed} confirmed · {o.informative} informative
+          {o.duplicates > 0 ? ` · ${o.duplicates} duplicates` : ""}
         </span>
-        <span className="finds-sub">as of {asOf}</span>
+        <span className="finds-sub">
+          {o.platforms} platforms · as of {asOf}
+        </span>
       </span>
     </div>
   );

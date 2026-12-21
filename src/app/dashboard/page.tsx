@@ -71,7 +71,7 @@ export default function DashboardPage() {
               <p className="text-muted mt-1">
                 {mine.length === 0
                   ? "No disclosed findings yet"
-                  : `${mine.length} findings · ${programs.join(", ")}`}
+                  : `${mine.length} ${mine.length === 1 ? "finding" : "findings"} · ${programs.join(", ")}`}
               </p>
               <a
                 href={p.profile}

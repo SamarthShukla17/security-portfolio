@@ -25,8 +25,9 @@ export default function Scoreboard() {
         ))}
       </div>
       <p className="mt-3 text-xs text-muted leading-relaxed">
-        {o.confirmed} confirmed findings across {platformList}. {o.disclosed} are disclosed with the
-        program&apos;s permission; the other {o.held} are held until cleared. Informative counts
+        {o.confirmed} confirmed findings across {platformList}
+        {o.duplicates > 0 ? `, plus ${o.duplicates} duplicates` : ""}. {o.disclosed} are disclosed with
+        the program&apos;s permission; the other {o.held} are held until cleared. Informative counts
         reports closed as informative.
       </p>
     </div>
